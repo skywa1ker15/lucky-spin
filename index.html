@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucky Spin — Arcade Slots</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=VT323&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="floor">
+
+  <div class="cabinet">
+    <div class="marquee-lights top"></div>
+    <div class="marquee-lights bottom"></div>
+    <div class="marquee-lights left"></div>
+    <div class="marquee-lights right"></div>
+
+    <header class="marquee-title">
+      <h1>LUCKY <span>SPIN</span></h1>
+      <p class="tagline">no real money &middot; just for fun</p>
+    </header>
+
+    <div class="display-panel">
+      <div class="led-unit">
+        <span class="led-label">credits</span>
+        <span class="led-value" id="credits">100</span>
+      </div>
+      <div class="led-unit">
+        <span class="led-label">last win</span>
+        <span class="led-value" id="winDisplay">0</span>
+      </div>
+    </div>
+
+    <div class="reel-window">
+      <div class="payline"></div>
+      <div class="reel" id="reel0"><span class="symbol">🍒</span></div>
+      <div class="reel" id="reel1"><span class="symbol">🍋</span></div>
+      <div class="reel" id="reel2"><span class="symbol">7️⃣</span></div>
+    </div>
+
+    <p class="message" id="message">Place your bet and pull the lever!</p>
+
+    <div class="controls">
+      <div class="bet-control">
+        <span class="bet-label">bet</span>
+        <button id="betMinus" aria-label="Decrease bet">−</button>
+        <span id="betAmount">10</span>
+        <button id="betPlus" aria-label="Increase bet">+</button>
+      </div>
+
+      <button id="spinBtn" class="spin-btn">SPIN</button>
+
+      <button id="maxBetBtn" class="ghost-btn">MAX BET</button>
+    </div>
+
+    <div class="footer-row">
+      <button id="soundToggle" class="icon-btn" aria-label="Toggle sound" title="Toggle sound">🔊</button>
+      <button id="paytableBtn" class="icon-btn text-icon" aria-label="Show paytable" title="Paytable">Paytable</button>
+      <button id="resetBtn" class="icon-btn text-icon" aria-label="Reset credits" title="Reset credits">Reset</button>
+    </div>
+
+    <div class="lever-track" id="leverTrack" title="Pull to spin">
+      <div class="lever-ball" id="leverBall"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="paytableModal">
+    <div class="modal">
+      <h2>Paytable</h2>
+      <p class="modal-sub">Three matching symbols on the middle line pays out. Two cherries pay a small consolation.</p>
+      <ul class="paytable-list">
+        <li><span>7️⃣ 7️⃣ 7️⃣</span><span>50&times; bet — JACKPOT</span></li>
+        <li><span>💎 💎 💎</span><span>20&times; bet</span></li>
+        <li><span>🔔 🔔 🔔</span><span>15&times; bet</span></li>
+        <li><span>⭐ ⭐ ⭐</span><span>10&times; bet</span></li>
+        <li><span>🍀 🍀 🍀</span><span>8&times; bet</span></li>
+        <li><span>🍋 🍋 🍋</span><span>5&times; bet</span></li>
+        <li><span>🍒 🍒 🍒</span><span>4&times; bet</span></li>
+        <li><span>🍒 🍒 · </span><span>2&times; bet</span></li>
+      </ul>
+      <button id="closeModal" class="ghost-btn">Close</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
